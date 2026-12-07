@@ -1,17 +1,646 @@
 <!doctype html>
 <html lang="ja">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AIハンズオン 12/3・12/17</title>
+<title>岩波 鎮輝（いわなみ しずき）公式サイト</title>
 <style>
-  body { margin: 0; background: #f6f4ef; color: #22201c; font: 1rem/1.7 system-ui, sans-serif; }
-  main { max-width: 42rem; margin: 4rem auto; padding: 0 1.25rem; }
-  h1 { line-height: 1.3; }
-  .ok { padding: 1rem 1.25rem; background: #fff; border: 1px solid #ddd6c8; border-left: 4px solid #2f7d4f; border-radius: .5rem; }
+  /* ===== 色の設定（通常モード） ===== */
+  :root {
+    --bg: #fffaf0;
+    --text: #3a3a3a;
+    --main: #ff8c1a;      /* 明るいオレンジ */
+    --sub: #2fa84f;       /* 健康的な緑 */
+    --card: #ffffff;
+    --soft: #fff1dc;
+    --shadow: 0 6px 18px rgba(0, 0, 0, .10);
+    --radius: 18px;
+    --head-bg: #ffffff;
+    --accent-text: #ffffff;
+  }
+
+  /* ===== 色の設定（帝王モード）：黒・深紅・ゴールド ===== */
+  body.dark {
+    --bg: #0a0a0a;
+    --text: #efe4c4;
+    --main: #9b0f1d;      /* 深紅 */
+    --sub: #d4af37;       /* ゴールド */
+    --card: #161010;
+    --soft: #1c1212;
+    --shadow: 0 6px 24px rgba(212, 175, 55, .18);
+    --head-bg: #050505;
+    --accent-text: #f7e7a6;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background-color .8s ease, color .8s ease;
+  }
+  img, svg { max-width: 100%; }
+  a { color: inherit; }
+
+  /* 表示の切り替え：.n は通常時だけ、.d は帝王モードだけ表示 */
+  .d { display: none; }
+  body.dark .d { display: revert; }
+  body.dark .n { display: none; }
+  body.dark .d.inline { display: inline; }
+
+  /* ===== ヘッダー ===== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--head-bg);
+    border-bottom: 3px solid var(--sub);
+    box-shadow: var(--shadow);
+  }
+  .header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .logo {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--main);
+    text-decoration: none;
+  }
+  .logo small { font-size: .7rem; color: var(--sub); margin-left: 6px; }
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  nav a { text-decoration: none; font-size: .95rem; padding: 4px 2px; }
+  nav a:hover { color: var(--main); }
+
+  #modeBtn {
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 700;
+    border: 2px solid var(--main);
+    background: var(--main);
+    color: var(--accent-text);
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  #modeBtn:hover { transform: scale(1.05); box-shadow: 0 0 14px var(--sub); }
+
+  /* ===== 共通 ===== */
+  main { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  section { padding: 56px 0; }
+  h2.title {
+    font-size: 1.7rem;
+    margin: 0 0 24px;
+    text-align: center;
+    color: var(--main);
+  }
+  h2.title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin: 8px auto 0;
+    background: var(--sub);
+    border-radius: 2px;
+  }
+
+  /* ===== ヒーロー ===== */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+    padding-top: 48px;
+  }
+  .portrait-frame {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: 8px solid var(--sub);
+    background: var(--soft);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .portrait-frame svg { width: 100%; height: 100%; display: block; }
+  body.dark .portrait-frame svg { filter: grayscale(1) contrast(1.15) sepia(.35); }
+  .hero-name { font-size: 2.2rem; margin: 0; color: var(--main); line-height: 1.3; }
+  .hero-name small { display: block; font-size: 1rem; color: var(--sub); }
+  .motto {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 18px 0 8px;
+  }
+  .catch {
+    display: inline-block;
+    font-size: 1.1rem;
+    padding: 10px 18px;
+    border-radius: var(--radius);
+    background: var(--soft);
+    border-left: 6px solid var(--main);
+    margin-top: 8px;
+  }
+  .hero-sub { font-size: .95rem; opacity: .85; }
+
+  /* ===== プロフィール ===== */
+  .profile-list {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 12px 24px;
+  }
+  .profile-list div {
+    display: grid;
+    grid-template-columns: 9em 1fr;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--sub);
+  }
+  .profile-list div:last-child { border-bottom: none; }
+  .profile-list dt { font-weight: 700; color: var(--sub); }
+  .profile-list dd { margin: 0; }
+
+  /* ===== 実績 ===== */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px 20px;
+    border-top: 6px solid var(--main);
+    transition: transform .2s ease;
+  }
+  .card:hover { transform: translateY(-4px); }
+  .card .icon { font-size: 2.2rem; }
+  .card h3 { margin: 10px 0 8px; font-size: 1.15rem; color: var(--main); }
+  .card p { margin: 0; font-size: .95rem; }
+  .card.secret { border-top-color: var(--sub); }
+  .routine-title { color: var(--main); font-size: 1.3rem; margin: 0 0 12px; }
+
+  /* ===== デイリールーティン（コンパス） ===== */
+  .routine {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+    background: var(--soft);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+  }
+  .compass-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .compass { width: 260px; height: 260px; }
+  .needle {
+    transform-origin: 100px 100px;
+    transform: rotate(75deg);
+    transition: transform 1.2s cubic-bezier(.2, .9, .3, 1.2);
+  }
+  .needle.spin { transform: rotate(1795deg); }
+  .prayer-btn {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    background: var(--sub);
+    color: #111;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .prayer-btn:hover { filter: brightness(1.08); }
+  .prayer-msg { min-height: 1.7em; font-weight: 700; color: var(--main); text-align: center; margin: 0; }
+
+  /* ===== 持ちネタ体験 ===== */
+  .gag { text-align: center; }
+  .gag-btn {
+    font-family: inherit;
+    font-size: 1.3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--main), var(--sub));
+    color: #fff;
+    border: none;
+    padding: 18px 32px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  .gag p { margin-top: 12px; opacity: .8; }
+
+  .pop {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, .35);
+    z-index: 100;
+    pointer-events: none;
+    animation: fadeOut 2.6s forwards;
+  }
+  .pop-text {
+    font-size: clamp(1.8rem, 6vw, 3.6rem);
+    font-weight: 900;
+    color: #fff;
+    text-align: center;
+    padding: 20px 30px;
+    background: var(--main);
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .4);
+    animation: popIn .5s cubic-bezier(.2, 1.6, .4, 1);
+  }
+  .pop-text small { display: block; font-size: .45em; color: var(--accent-text); }
+  @keyframes popIn {
+    from { transform: scale(.2) rotate(-12deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  @keyframes fadeOut {
+    0%, 80% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  .confetti {
+    position: fixed;
+    top: -20px;
+    width: 12px;
+    height: 18px;
+    z-index: 101;
+    pointer-events: none;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); }
+  }
+
+  /* ===== 帝王モード切替の光（フラッシュ） ===== */
+  #flash {
+    position: fixed;
+    inset: 0;
+    background: var(--main);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 200;
+  }
+  #flash.go { animation: flash .9s ease; }
+  @keyframes flash {
+    0% { opacity: 0; }
+    30% { opacity: .85; }
+    100% { opacity: 0; }
+  }
+
+  /* ===== フッター ===== */
+  footer {
+    margin-top: 40px;
+    padding: 28px 16px;
+    text-align: center;
+    background: var(--head-bg);
+    border-top: 3px solid var(--sub);
+    font-size: .9rem;
+  }
+
+  /* ===== スマホ向け ===== */
+  @media (max-width: 800px) {
+    .hero, .routine { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr; }
+    .hero-name { font-size: 1.8rem; }
+    .portrait-frame { max-width: 260px; }
+    .compass { width: 220px; height: 220px; }
+    section { padding: 40px 0; }
+  }
+  @media (max-width: 480px) {
+    .profile-list div { grid-template-columns: 1fr; gap: 2px; }
+    nav ul { gap: 10px; font-size: .9rem; }
+    .gag-btn { font-size: 1.05rem; padding: 14px 22px; }
+  }
 </style>
+</head>
+<body>
+
+<div id="flash"></div>
+
+<!-- ===== 1. ヘッダー ===== -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#top">岩波 鎮輝<small>Iwanami Shizuki</small></a>
+    <nav>
+      <ul>
+        <li><a href="#about">プロフィール</a></li>
+        <li><a href="#achievements">実績</a></li>
+        <li><a href="#routine">日課</a></li>
+        <li><a href="#gag">持ちネタ</a></li>
+      </ul>
+    </nav>
+    <button id="modeBtn" type="button" aria-pressed="false">
+      <span class="n">裏の顔に切り替える（帝王モード）</span>
+      <span class="d">表の顔に戻る</span>
+    </button>
+  </div>
+</header>
+
 <main>
-  <h1>AIハンズオン 12/3・12/17</h1>
-  <p class="ok">このページが表示されていれば、プレビューの準備はできています。</p>
-  <p>授業では、Claude Codeに指示して、このページを作り変えていきます。</p>
+
+  <!-- ===== 2. ヒーロー ===== -->
+  <section id="top" class="hero-section">
+    <div class="hero">
+      <div class="portrait-frame" role="img" aria-label="岩波鎮輝の写真（プレースホルダー）">
+        <!-- 写真の代わりの絵（あとで本物の写真に差し替えOK） -->
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="200" height="200" fill="#fff1dc"/>
+          <!-- 体 -->
+          <path d="M40 200 Q45 140 100 135 Q155 140 160 200 Z" fill="#2fa84f"/>
+          <!-- 顔 -->
+          <ellipse cx="100" cy="92" rx="52" ry="60" fill="#ffd9b0"/>
+          <!-- 白髪 -->
+          <path d="M48 80 Q44 36 100 30 Q156 36 152 80 Q140 52 100 50 Q60 52 48 80 Z" fill="#f5f5f5"/>
+          <path d="M50 84 Q46 60 56 50" stroke="#e0e0e0" stroke-width="6" fill="none"/>
+          <path d="M150 84 Q154 60 144 50" stroke="#e0e0e0" stroke-width="6" fill="none"/>
+          <!-- メガネ -->
+          <circle cx="80" cy="92" r="13" fill="none" stroke="#3a3a3a" stroke-width="3"/>
+          <circle cx="120" cy="92" r="13" fill="none" stroke="#3a3a3a" stroke-width="3"/>
+          <line x1="93" y1="92" x2="107" y2="92" stroke="#3a3a3a" stroke-width="3"/>
+          <!-- 目 -->
+          <path d="M74 94 Q80 88 86 94" stroke="#3a3a3a" stroke-width="3" fill="none"/>
+          <path d="M114 94 Q120 88 126 94" stroke="#3a3a3a" stroke-width="3" fill="none"/>
+          <!-- にっこり -->
+          <path d="M80 122 Q100 142 120 122" stroke="#c0392b" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- ほっぺ -->
+          <circle cx="66" cy="115" r="7" fill="#ff8c1a" opacity=".35"/>
+          <circle cx="134" cy="115" r="7" fill="#ff8c1a" opacity=".35"/>
+          <text x="100" y="188" font-size="13" text-anchor="middle" fill="#2fa84f" font-family="sans-serif">写真はここに</text>
+        </svg>
+      </div>
+
+      <div>
+        <h1 class="hero-name">
+          岩波 鎮輝
+          <small>いわなみ しずき ／ 87歳</small>
+        </h1>
+        <p class="motto">
+          <span class="n">「人生やらかしてからが本番」</span>
+          <span class="d">「裏の顔こそ、本当の顔」</span>
+        </p>
+        <div class="catch">
+          <span class="n">おいCー！うれCー！岩波Cー！</span>
+          <span class="d">上野原市を統べる闇の帝王</span>
+        </div>
+        <p class="hero-sub">
+          <span class="n">みなさま、こんにちは！いつも元気に過ごしています。</span>
+          <span class="d">表の顔は、ただの陽気なおじいちゃん。すべては計算ずくだ。</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. プロフィール ===== -->
+  <section id="about">
+    <h2 class="title">プロフィール</h2>
+    <dl class="profile-list">
+      <div>
+        <dt>名前</dt>
+        <dd>岩波 鎮輝（いわなみ しずき）</dd>
+      </div>
+      <div>
+        <dt>年齢</dt>
+        <dd>87歳<span class="d inline">（※実年齢は非公開）</span></dd>
+      </div>
+      <div>
+        <dt>学歴・専攻</dt>
+        <dd>
+          <span class="n">岡谷南高校卒業／韓国語専攻</span>
+          <span class="d">岡谷南高校卒業／韓国語専攻（ただし、裏の言葉も習得済み）</span>
+        </dd>
+      </div>
+      <div>
+        <dt>座右の銘</dt>
+        <dd>
+          <span class="n">「人生やらかしてからが本番」</span>
+          <span class="d">「やらかした数だけ、街は静かになる」</span>
+        </dd>
+      </div>
+      <div>
+        <dt>持ちネタ</dt>
+        <dd>おいCー！うれCー！岩波Cー！</dd>
+      </div>
+      <div>
+        <dt>趣味・嗜好</dt>
+        <dd>
+          <span class="n">人生の楽しみ方の研究。ひそかに足元へのこだわりあり（足フェチ）。</span>
+          <span class="d">足元の観察（足フェチ）。街の動きは、まず足元に現れる。</span>
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- ===== 4. 輝かしい実績 ===== -->
+  <section id="achievements">
+    <h2 class="title">輝かしい実績</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="icon">🥈</div>
+        <h3>インターハイ準優勝</h3>
+        <p>
+          <span class="n">高校時代の大舞台で、堂々の準優勝。</span>
+          <span class="d">決勝の裏で、審判の判定まで読み切っていた。</span>
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">🏅</div>
+        <h3>国スポの陰の実力者</h3>
+        <p>
+          <span class="n">表には出ないところで、大活躍。（本人談）</span>
+          <span class="d">国スポでは「陰の実力者」として暗躍。誰も気づかぬうちに、全てを動かしていた。</span>
+        </p>
+      </article>
+
+      <article class="card secret">
+        <div class="icon">
+          <span class="n">🔒</span>
+          <span class="d">👑</span>
+        </div>
+        <h3>
+          <span class="n">■■■■■■■■</span>
+          <span class="d">上野原市の裏社会掌握</span>
+        </h3>
+        <p>
+          <span class="n">※機密事項のため非公開です。帝王モードでご覧ください。</span>
+          <span class="d">山梨県上野原市では、知らない者がいない「闇社会の帝王」。夜の街の秩序は、すべて鎮輝の手の中にある。</span>
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== 5. 毎日のルーティン ===== -->
+  <section id="routine">
+    <h2 class="title">毎日のルーティン</h2>
+    <div class="routine">
+      <div class="compass-wrap">
+        <svg class="compass" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="舞浜の方角を示すコンパス">
+          <circle cx="100" cy="100" r="96" fill="var(--card)" stroke="var(--main)" stroke-width="5"/>
+          <circle cx="100" cy="100" r="78" fill="none" stroke="var(--sub)" stroke-width="2" stroke-dasharray="4 6"/>
+          <!-- 方位 -->
+          <text x="100" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="var(--main)">N</text>
+          <text x="100" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">S</text>
+          <text x="20" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">W</text>
+          <text x="180" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">E</text>
+          <!-- 針（舞浜の方角＝東寄り） -->
+          <g class="needle" id="needle">
+            <polygon points="100,28 110,100 90,100" fill="var(--main)"/>
+            <polygon points="100,172 110,100 90,100" fill="var(--sub)"/>
+            <circle cx="100" cy="100" r="7" fill="var(--text)"/>
+          </g>
+        </svg>
+        <p class="prayer-msg" id="prayerMsg">針が「舞浜の方角」を指しています</p>
+        <button class="prayer-btn" id="prayerBtn" type="button">今日のお祈りをする</button>
+      </div>
+
+      <div>
+        <h3 class="routine-title">
+          <span class="n">1日1回、必ず「舞浜の方角」にお祈り</span>
+          <span class="d">1日1回、「舞浜の方角」へ裏の祈りを捧げる</span>
+        </h3>
+        <p>
+          <span class="n">
+            これは、わたしの毎日のこだわりです。朝でも夜でも、1日1回かならず、舞浜の方角に向かって手を合わせます。
+            元気でいられることへの感謝と、今日も楽しい一日になりますように、という願いを込めて。
+          </span>
+          <span class="d">
+            毎日1回、舞浜の方角に向かい、静かに手を合わせる。祈りの相手は、夢の国ではない。
+            この街の行く末を、夜ごと見守るためだ。
+          </span>
+        </p>
+        <p class="hero-sub">
+          <span class="n">※押すと、コンパスの針がくるっと回ります。お祈りは1日1回まで！</span>
+          <span class="d">※針が回れば、祈りは届いたということだ。1日1回まで。</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. 持ちネタ体験 ===== -->
+  <section id="gag" class="gag">
+    <h2 class="title">持ちネタ体験</h2>
+    <button class="gag-btn" id="gagBtn" type="button">おいCー！うれCー！岩波Cー！</button>
+    <p>
+      <span class="n">ボタンを押すと、元気なお祝いの演出が飛び出します！</span>
+      <span class="d">ボタンを押すと、帝王の号令が闇夜に響きます。</span>
+    </p>
+  </section>
+
 </main>
+
+<!-- ===== 7. フッター ===== -->
+<footer>
+  <span class="n">© 2026 岩波 鎮輝 Official Site. 人生やらかしてからが本番！</span>
+  <span class="d">© 2026 岩波 鎮輝. 上野原の夜は、まだ終わらない。</span>
+</footer>
+
+<script>
+"use strict";
+
+const body = document.body;
+const modeBtn = document.getElementById("modeBtn");
+const flash = document.getElementById("flash");
+
+// ===== 帝王モードの切り替え =====
+modeBtn.addEventListener("click", () => {
+  const isDark = body.classList.toggle("dark");
+  modeBtn.setAttribute("aria-pressed", String(isDark));
+
+  // 切り替えの瞬間に赤いフラッシュを出す
+  flash.classList.remove("go");
+  void flash.offsetWidth; // アニメーションを最初から動かすための一行
+  flash.classList.add("go");
+
+  // 切り替え後にお祈りの文章も合わせる
+  prayerMsg.textContent = isDark ? "針が「舞浜の方角」を指しています（帝王の祈り）" : "針が「舞浜の方角」を指しています";
+});
+
+// ===== 日課のお祈り（1日1回） =====
+const prayerBtn = document.getElementById("prayerBtn");
+const prayerMsg = document.getElementById("prayerMsg");
+const needle = document.getElementById("needle");
+const STORAGE_KEY = "iwanami-prayer-date";
+
+function todayString() {
+  const d = new Date();
+  return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+}
+
+prayerBtn.addEventListener("click", () => {
+  const dark = body.classList.contains("dark");
+  if (localStorage.getItem(STORAGE_KEY) === todayString()) {
+    prayerMsg.textContent = dark
+      ? "今日の祈りは、すでに捧げた。二度はない。"
+      : "今日はもうお祈り済みです。また明日！";
+    return;
+  }
+  localStorage.setItem(STORAGE_KEY, todayString());
+  needle.classList.remove("spin");
+  void needle.getBoundingClientRect(); // 針を最初の位置から回すための一行
+  needle.classList.add("spin");
+  prayerMsg.textContent = dark
+    ? "祈りは届いた。舞浜の方角へ、静かに手を合わせた。"
+    : "お祈りしました！今日も一日いい日になりますように。";
+});
+
+// ===== 持ちネタ体験（ポップアップ＋紙吹雪） =====
+const gagBtn = document.getElementById("gagBtn");
+const CONFETTI_COLORS = ["#ff8c1a", "#2fa84f", "#ffd54a", "#e74c3c", "#3498db"];
+
+gagBtn.addEventListener("click", () => {
+  const dark = body.classList.contains("dark");
+
+  // 中央のポップアップ
+  const pop = document.createElement("div");
+  pop.className = "pop";
+  pop.innerHTML = dark
+    ? '<div class="pop-text">おいCー！うれCー！岩波Cー！<small>――闇の号令</small></div>'
+    : '<div class="pop-text">おいCー！うれCー！岩波Cー！</div>';
+  document.body.appendChild(pop);
+  setTimeout(() => pop.remove(), 2600);
+
+  // 紙吹雪（帝王モードは金と赤だけ）
+  const colors = dark ? ["#d4af37", "#9b0f1d", "#f7e7a6", "#5a0a10"] : CONFETTI_COLORS;
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = colors[i % colors.length];
+    c.style.animationDuration = (1.8 + Math.random() * 1.6) + "s";
+    c.style.animationDelay = (Math.random() * 0.4) + "s";
+    c.style.transform = "rotate(" + Math.random() * 360 + "deg)";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+});
+</script>
+</body>
 </html>
